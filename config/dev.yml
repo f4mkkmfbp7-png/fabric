@@ -1,0 +1,4 @@
+env: dev
+workspace_name: nyc-taxi-dev
+bronze_lakehouse: Bronze_Dev
+gold_warehouse: Gold_Dev

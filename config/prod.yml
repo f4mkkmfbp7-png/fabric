@@ -1,0 +1,4 @@
+env: prod
+workspace_name: nyc-taxi-prod
+bronze_lakehouse: Bronze_Prod
+gold_warehouse: Gold_Prod
