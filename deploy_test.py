@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+
 from azure.identity import ClientSecretCredential, DeviceCodeCredential
 from fabric_cicd import FabricWorkspace, publish_all_items
 
