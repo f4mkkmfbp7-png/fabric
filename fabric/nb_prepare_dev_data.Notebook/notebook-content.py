@@ -25,7 +25,7 @@
 
 # CELL ********************
 
-spark.table("Bronze.dbo.bronze_yellow_trips").show()
+spark.table("Bronze.dbo.bronze_yellow_trips").count()
 
 # METADATA ********************
 
