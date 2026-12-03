@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_taxi_clean"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d73e1749-d4bd-99ee-46c4-16e69e692709"
+  }
+}
