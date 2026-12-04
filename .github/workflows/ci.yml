@@ -51,8 +51,18 @@ jobs:
           $models = Get-ChildItem -Path . -Recurse -Directory -Filter "*.SemanticModel"
           foreach ($m in $models) {
             Write-Host "Analyzing $($m.Name)"
+            Write-Host "Contents:"
+            Get-ChildItem $m.FullName -Recurse -Depth 1 | ForEach-Object { Write-Host "  $($_.FullName)" }
+
             $def = Join-Path $m.FullName "definition"
-            & .\te\TabularEditor.exe $def -A BPARules.json -V
-            if ($LASTEXITCODE -ne 0) { $failed = $true }
+            $p = Start-Process -FilePath ".\te\TabularEditor.exe" `
+                  -ArgumentList "`"$def`" -A BPARules.json -V" `
+                  -Wait -NoNewWindow -PassThru `
+                  -RedirectStandardOutput "te_out.txt" -RedirectStandardError "te_err.txt"
+            Write-Host "--- Tabular Editor output ---"
+            Get-Content te_out.txt
+            Get-Content te_err.txt
+            Write-Host "Exit code: $($p.ExitCode)"
+            if ($p.ExitCode -ne 0) { $failed = $true }
           }
           if ($failed) { exit 1 }
