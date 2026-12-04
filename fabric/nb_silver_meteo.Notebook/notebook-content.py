@@ -22,18 +22,38 @@
 
 # CELL ********************
 
-from pyspark.sql import functions as F
+import notebookutils
 from delta.tables import DeltaTable
+from pyspark.sql import functions as F
 
-BRONZE_METEO_PATH = (
-    "abfss://1e027db7-9dce-48b4-b0de-12a1303b70d6@onelake.dfs.fabric.microsoft.com/"
-    "52d0c87c-da15-4f07-8b9d-bf35a9e9d615/Files/meteo/*.json"
-)
+BRONZE_LAKEHOUSE_NAME = "bronze"
+BRONZE_SUBPATH = "Files/meteo/*.json"
+
 SILVER_TABLE = "silver_freiburg_meteo"
 QUARANTINE_TABLE = "silver_freiburg_meteo_quarantine"
 WATERMARK_TABLE = "silver_watermark"
 SOURCE_NAME = "meteo"
 LOOKBACK_DAYS = 6  # overlap window to catch late revisions from rolling pulls
+
+# 0. Resolve current workspace and Bronze lakehouse dynamically
+ctx = notebookutils.runtime.context
+workspace_id = ctx["currentWorkspaceId"]
+workspace_name = ctx.get("currentWorkspaceName", workspace_id)
+
+bronze_lh = notebookutils.lakehouse.get(
+    name=BRONZE_LAKEHOUSE_NAME,
+    workspaceId=workspace_id,
+)
+bronze_lh_id = bronze_lh.id
+
+BRONZE_METEO_PATH = (
+    f"abfss://{workspace_id}@onelake.dfs.fabric.microsoft.com/"
+    f"{bronze_lh_id}/{BRONZE_SUBPATH}"
+)
+print(
+    f"Running in workspace '{workspace_name}' ({workspace_id}) | "
+    f"Reading Bronze from '{bronze_lh.displayName}' ({bronze_lh_id})"
+)
 
 # 1. Read current watermark from silver_watermark
 wm_row = (
