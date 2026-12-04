@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Notebook",
-    "displayName": "nb_orders_bronze_to_silver"
+    "displayName": "meteo_first_dump"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "50af22e2-f45a-9e2c-4de3-c758f7112f85"
+    "logicalId": "d96b3280-22ab-ba04-4116-bdd362c898ef"
   }
 }

@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Notebook",
-    "displayName": "nb_prepare_dev_data"
+    "type": "DataPipeline",
+    "displayName": "Incremental"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "b1ffae07-96d3-9a5c-41ed-5c0708e23677"
+    "logicalId": "c41884fa-068e-b780-477d-241a714a0e08"
   }
 }
