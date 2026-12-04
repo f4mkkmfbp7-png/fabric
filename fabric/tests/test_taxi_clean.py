@@ -1,4 +1,5 @@
 from datetime import datetime
+
 import pytest
 from pyspark.sql import SparkSession
 from src.taxi_clean import clean_taxi_trips

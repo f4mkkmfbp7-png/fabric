@@ -24,6 +24,7 @@
 
 import json
 from pathlib import Path
+
 import requests
 
 LATITUDE = "47.9990"
