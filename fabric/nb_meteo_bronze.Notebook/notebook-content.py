@@ -22,9 +22,10 @@
 
 # CELL ********************
 
-from datetime import date, timedelta
 import json
+from datetime import date, timedelta
 from pathlib import Path
+
 import requests
 
 SOURCE_NAME = "meteo"
@@ -35,7 +36,7 @@ LAG_DAYS = 6
 BASE_DIR = Path("/lakehouse/default/Files/meteo")
 WATERMARK_TABLE = "etl_watermark"
 
-
+#acgf
 def get_watermark(source: str):
     row = spark.sql(
         f"SELECT last_loaded_date FROM {WATERMARK_TABLE} WHERE source = '{source}'"
