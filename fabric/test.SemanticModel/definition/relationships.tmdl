@@ -1,0 +1,5 @@
+relationship c0b24a49-db2d-f5b7-9a45-dc5684333c03
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact.id
+	toColumn: dim.id
+

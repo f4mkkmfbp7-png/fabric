@@ -1,0 +1,32 @@
+table dim
+	lineageTag: 067a0a64-1159-4461-9f52-78752d96cac5
+
+	measure divide = id
+		lineageTag: c74fd22d-68d0-410e-9f58-2721398162cc
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: fda0a186-8e09-4907-aca2-df2fdad18e18
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 3925993a-4d7c-46b1-8975-111801bb33cc
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXIrSs1MKi1KV4qNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id = _t, Address = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"Address", type text}})
+				in
+				  #"Changed column type"
+
