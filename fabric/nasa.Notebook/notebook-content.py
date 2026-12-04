@@ -23,7 +23,7 @@
 # CELL ********************
 
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import requests
