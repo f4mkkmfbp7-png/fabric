@@ -22,9 +22,10 @@
 
 # CELL ********************
 
-from datetime import date, timedelta
 import json
+from datetime import date, timedelta
 from pathlib import Path
+
 import requests
 
 SOURCE_NAME = "meteo"
