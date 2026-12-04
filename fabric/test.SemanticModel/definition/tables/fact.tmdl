@@ -1,0 +1,44 @@
+table fact
+	lineageTag: 20e03fbf-391a-4076-86d3-f245f624ed66
+
+	measure divide2 = fact['amount']
+		lineageTag: b0732e9d-0716-4aaa-a233-0fda45a4f7aa
+
+	measure Measure = u
+		lineageTag: eec0d187-e01a-4237-93bc-845d3c8c5837
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1451fc73-22c9-47e8-b40f-4f0586ce3358
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 7c3a0f59-e0cd-49ad-89b6-eeeeaf65e63c
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: int64
+		formatString: 0
+		lineageTag: d1d9b132-e66e-45c2-a2a7-693e426b51b4
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXLOSEzJBNKmBkqxsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id = _t, name = _t, amount = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"id", Int64.Type}, {"name", type text}, {"amount", Int64.Type}})
+				in
+				  #"Changed column type"
+

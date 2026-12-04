@@ -1,0 +1,58 @@
+name: CI Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # ---------- Python / Fabric code ----------
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff
+
+      - name: Lint
+        run: ruff check .
+
+  # ---------- Power BI semantic models ----------
+  pbi-bpa:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Tabular Editor 2 (portable)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/TabularEditor/TabularEditor/releases/latest/download/TabularEditor.Portable.zip" -OutFile te.zip
+          Expand-Archive te.zip -DestinationPath te
+
+      - name: Download BPA rules
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json" -OutFile BPARules.json
+
+      - name: Run Best Practice Analyzer on every semantic model
+        shell: pwsh
+        run: |
+          $failed = $false
+          $models = Get-ChildItem -Path . -Recurse -Directory -Filter "*.SemanticModel"
+          foreach ($m in $models) {
+            Write-Host "Analyzing $($m.Name)"
+            $def = Join-Path $m.FullName "definition"
+            & .\te\TabularEditor.exe $def -A BPARules.json -V
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+          }
+          if ($failed) { exit 1 }
