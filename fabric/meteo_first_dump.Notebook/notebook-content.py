@@ -23,8 +23,11 @@
 # CELL ********************
 
 import json
+from datetime import date, timedelta
 from pathlib import Path
+
 import requests
+
 
 LATITUDE = "47.9990"
 LONGITUDE = "7.8421"

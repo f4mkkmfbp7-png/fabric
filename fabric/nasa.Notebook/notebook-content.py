@@ -22,9 +22,10 @@
 
 # CELL ********************
 
-from datetime import date
 import json
+from datetime import date, timedelta
 from pathlib import Path
+
 import requests
 
 VAULT_URL = "https://nasa.vault.azure.net/"
